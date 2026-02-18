@@ -1,0 +1,44 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Data artifacts (generated, not committed)
+data/raw/
+data/processed/
+*.jsonl
+
+# Model artifacts
+train/outputs/
+*.bin
+*.safetensors
+
+# Logs
+*.log
+train_logs.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.tar
+
+# Misc
+manifest.json
+
+# Cache directories
+.pytest_cache/
+.ruff_cache/
+
+# Tooling temp files
+tmpclaude-*
+nul

@@ -1,0 +1,32 @@
+# ── requirements.txt ──────────────────────────────────────────────
+# Core
+torch>=2.1.0
+transformers>=4.36.0
+datasets>=2.16.0
+peft>=0.7.0
+accelerate>=0.25.0
+bitsandbytes>=0.41.0
+
+# Data
+pandas>=2.1.0
+ftfy>=6.1.0
+langdetect>=1.0.9
+xxhash>=3.4.0
+faker>=22.0.0
+
+# Serving
+fastapi>=0.109.0
+uvicorn[standard]>=0.25.0
+pydantic>=2.5.0
+
+# Evaluation
+rouge-score>=0.1.2
+nltk>=3.8.0
+
+# Testing & Linting
+pytest>=7.4.0
+httpx>=0.26.0
+ruff>=0.1.0
+
+# Logging / Monitoring
+structlog>=24.1.0

@@ -1,0 +1,9 @@
+# Enforce LF line endings for all text files
+* text=auto eol=lf
+
+# Explicitly define binary files
+*.bin binary
+*.safetensors binary
+*.tar binary
+*.png binary
+*.jpg binary
