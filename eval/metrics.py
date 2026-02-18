@@ -159,7 +159,7 @@ def evaluate(
                 pad_token_id=tokenizer.pad_token_id,
             )
             generated = tokenizer.decode(
-                output_ids[0][inputs["input_ids"].shape[1]:],
+                output_ids[0][inputs["input_ids"].shape[1] :],
                 skip_special_tokens=True,
             )
             predictions.append(generated)

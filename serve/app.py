@@ -51,6 +51,7 @@ MODEL_DIR: str = os.environ.get("MODEL_DIR", "train/outputs/final")
 MANIFEST_PATH: str = os.environ.get("MANIFEST_PATH", "data/processed/manifest.json")
 RATE_LIMIT_RPM: int = int(os.environ.get("RATE_LIMIT_RPM", "30"))
 
+
 # ---------------------------------------------------------------------------
 # Lifespan
 # ---------------------------------------------------------------------------
@@ -242,7 +243,7 @@ async def generate(req: GenerateRequest, request: Request) -> GenerateResponse:
 
     # Strip the prompt from the output
     if generated.startswith(prompt_text):
-        generated = generated[len(prompt_text):]
+        generated = generated[len(prompt_text) :]
     generated = generated.strip()
 
     # Output guardrails

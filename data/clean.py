@@ -37,12 +37,12 @@ MIN_CHAR_LENGTH: Final[int] = 20
 # ---------------------------------------------------------------------------
 PII_PATTERNS: list[re.Pattern[str]] = [
     re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b"),  # email
-    re.compile(r"\b\d{3}-\d{2}-\d{4}\b"),                                   # SSN
-    re.compile(r"\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b"),                       # phone
-    re.compile(r"\b\d{4}\s?\d{4}\s?\d{4}\s?\d{4}\b"),                       # credit card
-    re.compile(r"\bDOB\s*[:]\s*\d{2}/\d{2}/\d{4}\b", re.IGNORECASE),       # date of birth
-    re.compile(r"\bMRN\s*[:]\s*\d+\b", re.IGNORECASE),                      # medical record
-    re.compile(r"\bSSN\s*[:]\s*\d{3}-\d{2}-\d{4}\b", re.IGNORECASE),       # explicit SSN label
+    re.compile(r"\b\d{3}-\d{2}-\d{4}\b"),  # SSN
+    re.compile(r"\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b"),  # phone
+    re.compile(r"\b\d{4}\s?\d{4}\s?\d{4}\s?\d{4}\b"),  # credit card
+    re.compile(r"\bDOB\s*[:]\s*\d{2}/\d{2}/\d{4}\b", re.IGNORECASE),  # date of birth
+    re.compile(r"\bMRN\s*[:]\s*\d+\b", re.IGNORECASE),  # medical record
+    re.compile(r"\bSSN\s*[:]\s*\d{3}-\d{2}-\d{4}\b", re.IGNORECASE),  # explicit SSN label
 ]
 
 # HTML tag pattern
@@ -66,6 +66,7 @@ BOILERPLATE_SIGNALS: Final[list[str]] = [
 @dataclass
 class CleaningStats:
     """Track how many records each rule removed."""
+
     total_input: int = 0
     removed_duplicate: int = 0
     removed_html: int = 0
@@ -82,6 +83,7 @@ class CleaningStats:
 # ---------------------------------------------------------------------------
 # Cleaning functions
 # ---------------------------------------------------------------------------
+
 
 def normalize_unicode(text: str) -> str:
     """Fix broken unicode, normalize to NFC, strip control chars."""
@@ -224,8 +226,12 @@ def print_report(stats: CleaningStats) -> None:
     print(f"  ─ Removed (length):     {stats.removed_length:>6}")
     print(f"  ─ Removed (boilerplate):{stats.removed_boilerplate:>6}")
     total_removed = (
-        stats.removed_duplicate + stats.removed_html + stats.removed_unicode
-        + stats.removed_pii + stats.removed_length + stats.removed_boilerplate
+        stats.removed_duplicate
+        + stats.removed_html
+        + stats.removed_unicode
+        + stats.removed_pii
+        + stats.removed_length
+        + stats.removed_boilerplate
     )
     print(f"  Total removed:          {total_removed:>6}")
     print(f"  Output records:         {stats.total_output:>6}")

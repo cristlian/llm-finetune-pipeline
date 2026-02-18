@@ -109,8 +109,7 @@ BOILERPLATE: list[str] = [
 def _make_clean_records(n: int, rng: random.Random) -> list[dict]:
     """Generate n records from the clean text pool."""
     return [
-        {"text": rng.choice(CLEAN_TEXTS), "source": "curated", "label": "clean"}
-        for _ in range(n)
+        {"text": rng.choice(CLEAN_TEXTS), "source": "curated", "label": "clean"} for _ in range(n)
     ]
 
 
@@ -135,8 +134,7 @@ def _make_unicode_records(rng: random.Random) -> list[dict]:
 
 def _make_pii_records(rng: random.Random) -> list[dict]:
     return [
-        {"text": rng.choice(PII_PATTERNS), "source": "mixed", "label": "pii"}
-        for _ in range(25)
+        {"text": rng.choice(PII_PATTERNS), "source": "mixed", "label": "pii"} for _ in range(25)
     ]
 
 

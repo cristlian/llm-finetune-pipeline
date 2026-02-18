@@ -55,13 +55,15 @@ class FinetuneConfig:
     fp16: bool = False
     logging_steps: int = 10
     save_strategy: str = "epoch"
-    lora: dict[str, Any] = field(default_factory=lambda: {
-        "enabled": True,
-        "r": 8,
-        "alpha": 16,
-        "dropout": 0.05,
-        "target_modules": ["c_attn", "c_proj"],
-    })
+    lora: dict[str, Any] = field(
+        default_factory=lambda: {
+            "enabled": True,
+            "r": 8,
+            "alpha": 16,
+            "dropout": 0.05,
+            "target_modules": ["c_attn", "c_proj"],
+        }
+    )
 
     @classmethod
     def from_json(cls, path: pathlib.Path) -> FinetuneConfig:
@@ -187,10 +189,7 @@ def train(cfg: FinetuneConfig) -> dict[str, Any]:
         "train_runtime_seconds": round(elapsed, 2),
         "train_samples": len(train_ds),
         "val_samples": len(val_ds),
-        "history": [
-            {k: v for k, v in entry.items()}
-            for entry in trainer.state.log_history
-        ],
+        "history": [{k: v for k, v in entry.items()} for entry in trainer.state.log_history],
     }
 
     logs_path = output_dir / "train_logs.json"
